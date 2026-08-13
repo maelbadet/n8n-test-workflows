@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Identité Drop de Trop",
+    "settings": [
+      {"type":"text","id":"brand_tagline","label":"Signature","default":"Des fringues sérieuses. Enfin presque."},
+      {"type":"color","id":"brand_red","label":"Rouge de marque","default":"#e11d2e"},
+      {"type":"color","id":"brand_cream","label":"Fond crème","default":"#fff8e8"}
+    ]
+  }
+]
