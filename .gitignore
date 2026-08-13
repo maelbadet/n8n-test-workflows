@@ -1,0 +1,5 @@
+.env
+*.zip
+n8n-data/
+node_modules/
+.DS_Store

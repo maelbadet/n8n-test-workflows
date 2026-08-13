@@ -1,0 +1,25 @@
+<section class="page-width product-page">
+  <div class="product-media">
+    {% if product.featured_image %}{{ product.featured_image | image_url: width: 1200 | image_tag: loading: 'eager', alt: product.title }}{% endif %}
+  </div>
+  <div>
+    <span class="eyebrow">Drop limité</span>
+    <h1>{{ product.title }}</h1>
+    <p class="price">{{ product.selected_or_first_available_variant.price | money }}</p>
+    <div>{{ product.description }}</div>
+    {% form 'product', product, data-product-form: '' %}
+      {% unless product.has_only_default_variant %}
+        <label for="Variant-{{ section.id }}">Choisir une option</label>
+        <select id="Variant-{{ section.id }}" name="id">
+          {% for variant in product.variants %}<option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>{{ variant.title }} — {{ variant.price | money }}</option>{% endfor %}
+        </select>
+      {% else %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {% endunless %}
+      <label for="Quantity-{{ section.id }}">Quantité</label>
+      <input id="Quantity-{{ section.id }}" name="quantity" type="number" min="1" value="1">
+      <button class="button" type="submit" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Ajouter au panier{% else %}Épuisé{% endif %}</button>
+    {% endform %}
+  </div>
+</section>
+{% schema %}{"name":"Produit principal","settings":[]}{% endschema %}

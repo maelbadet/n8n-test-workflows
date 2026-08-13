@@ -1,0 +1,7 @@
+<footer class="site-footer">
+  <div class="page-width footer-grid">
+    <div><a class="logo" href="{{ routes.root_url }}">DROP DE TROP.</a><p>{{ settings.brand_tagline }}</p><p class="legal-note">Les collections sont temporaires. Les obligations légales, délais Printful et conditions de retour doivent être configurés avant ouverture.</p></div>
+    <nav class="footer-links" aria-label="Liens de pied de page">{% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}</nav>
+  </div>
+</footer>
+{% schema %}{"name":"Pied de page","settings":[{"type":"link_list","id":"menu","label":"Menu légal","default":"footer"}]}{% endschema %}
